@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Cardells julbord</title><meta name="claude:search" content="En gemensam lista för familjens julbord där varje familj loggar in med sitt familjenamn och väljer vilka rätter de lagar eller tar med, som sill, prinskorv och Janssons frestelse. Sidan är mörkgrön med fallande snö, blinkande julbelysning och en julgran. När en familj valt tre rätter spelas en juljingel och en tomte dyker upp och önskar god jul. Fungerar som en anmälningslista eller knytkalas-planerare för julafton."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet"><style id="css">
+/* VOICE: varmt, yrt och hemtrevligt – en julafton hos släkten, maxad på julkänsla
+   IDEA: ett handskrivet julbordskort på en granbarrsgrön duk, med ljusslinga och snö utanför fönstret
+   PICTURE: tänd julgran med glittrande kulor och stjärna, ljusslinga överst, snö som faller, tomte vid tre val
+   COLOUR and TYPE: granbarrsgrönt #0d3324, julröd #c8202f, guld #f0c75e; Mountains of Christmas + Nunito
+   LAYOUT: rubrik + gran, er stjärnräknare, rätter i kategorikort, hela julbordet per familj längst ned */
+:root{color-scheme:dark;--bg:#0b2a1e;--bg2:#103a29;--card:#fbf6ea;--ink:#fdf8ee;--dim:#cfe3d5;--red:#c8202f;--gold:#f0c75e;--green:#2f8a55;--paper-ink:#2a1a12}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 50% -10%,#1d5a3e 0%,var(--bg) 55%) fixed,var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.xmas{font-family:"Mountains of Christmas",Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+button,input,select{font:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.wrap{position:relative;z-index:2;max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.garland{display:block;width:100%;height:56px;position:relative;z-index:3}
+.bulb{animation:tw 1.6s infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding:8px 0 24px}
+.hero h1{font-size:clamp(44px,7vw,84px);color:var(--gold);text-shadow:0 3px 0 #6b1018,0 0 30px rgba(240,199,94,.35)}
+.hero p{font-size:17px;color:var(--dim);max-width:60ch;margin:14px 0 0}
+.who{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;flex:none}
+.link{background:none;border:0;color:var(--gold);text-decoration:underline;padding:10px 4px;min-height:44px}
+.tree{width:100%;max-height:360px}
+.star{transform-origin:150px 38px;animation:spin 6s linear infinite}
+@keyframes spin{50%{transform:scale(1.15) rotate(10deg)}}
+.orn{animation:tw 1.2s infinite alternate}
+.progress{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;background:linear-gradient(135deg,var(--red),#8f1320);border-radius:18px;padding:18px 22px;box-shadow:0 10px 30px rgba(0,0,0,.35);border:2px solid var(--gold)}
+.progress h2{font-size:clamp(28px,4vw,38px)}
+.stars{display:flex;gap:6px}
+.stars svg{width:44px;height:44px}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;margin:28px 0}
+.cat{background:var(--card);color:var(--paper-ink);border-radius:16px;padding:18px 18px 14px;box-shadow:0 12px 28px rgba(0,0,0,.35);position:relative;background-image:repeating-linear-gradient(45deg,rgba(200,32,47,.05) 0 10px,transparent 10px 20px)}
+.cat h3{font-size:30px;color:var(--red);display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.cat h3 svg{width:34px;height:34px;flex:none}
+.dish{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:8px 12px;margin:6px 0;border-radius:12px;border:2px dashed #d8c9a8;background:#fffdf7;color:var(--paper-ink);text-align:left;transition:transform .15s,background .15s}
+.dish:hover:not(:disabled){transform:translateY(-2px);border-color:var(--red)}
+.dish .n{flex:1;font-weight:700}
+.dish .t{font-size:13px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap;color:#fff}
+.dish.mine{border-style:solid;border-color:var(--red);background:#fde9ea}
+.dish.taken{opacity:.7;border-style:solid;background:#f1ece0;cursor:not-allowed}
+.check{width:24px;height:24px;border-radius:50%;border:2px solid #c9b78f;flex:none;display:grid;place-items:center}
+.dish.mine .check{background:var(--red);border-color:var(--red)}
+.row{display:flex;gap:6px;align-items:center}.row .dish{flex:1}
+.rm{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid #d8c9a8;background:#fffdf7;color:var(--red);font-size:22px;font-weight:800;line-height:1}
+.dish small{display:block;font-weight:400;font-size:13px;color:#7a5a3a}
+.free{font-size:13px;color:#8a7a5a;white-space:nowrap}
+.take{display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700}.take input{width:20px;height:20px;accent-color:var(--red)}
+.add h2{font-size:clamp(28px,4vw,36px);color:var(--gold);width:100%}
+.add{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px;background:var(--bg2);border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px;align-items:center}
+.add input#newd,.add select{min-height:44px;font-size:16px;border-radius:10px;border:1px solid #6c8f7b;padding:8px 12px;background:#fffdf7;color:var(--paper-ink)}
+.add #newd{flex:1 1 220px}
+.btn{min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--gold);color:#3b2506;font-weight:800;box-shadow:0 4px 0 #a37d22}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a37d22}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:16px 0 40px}
+.fam{border-radius:16px;padding:16px 18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15)}
+.fam h3{font-size:28px;display:flex;gap:10px;align-items:center}
+.fam ul{margin:10px 0 0;padding-left:20px}
+.fam .none{color:var(--dim);font-style:italic}
+.sec{font-size:clamp(32px,4.5vw,48px);color:var(--gold);margin-top:12px}
+footer{text-align:center;color:var(--dim);padding:20px 0 40px;font-size:14px}
+.login{position:fixed;inset:0;z-index:20;display:grid;place-items:center;padding:20px;background:rgba(5,25,16,.86);backdrop-filter:blur(4px)}
+.lcard{background:var(--card);color:var(--paper-ink);border-radius:22px;padding:clamp(22px,4vw,40px);max-width:520px;width:100%;text-align:center;border:4px solid var(--red);box-shadow:0 0 0 6px var(--card),0 0 0 9px var(--gold),0 30px 60px rgba(0,0,0,.5)}
+.lcard h2{font-size:clamp(36px,6vw,52px);color:var(--red)}
+.lcard p{margin:8px 0 18px}
+.fbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;margin:10px 0;padding:10px 18px;border-radius:14px;border:2px solid #d8c9a8;background:#fffdf7;font-weight:800;font-size:18px;color:var(--paper-ink);transition:transform .15s}
+.fbtn:hover{transform:scale(1.02);border-color:var(--red)}
+.fbtn .dot{width:18px;height:18px}
+.celebrate{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:radial-gradient(circle,rgba(150,22,36,.93),rgba(5,25,16,.97));overflow:hidden}
+.santa-box{position:relative;text-align:center;animation:rise .9s cubic-bezier(.2,1.4,.4,1) both;max-width:520px;width:100%}
+@keyframes rise{from{transform:translateY(110vh) rotate(-8deg)}to{transform:none}}
+.santa{width:min(300px,70vw);display:block;margin:0 auto}
+.arm{transform-origin:232px 196px;animation:wave .5s ease-in-out infinite alternate}
+@keyframes wave{from{transform:rotate(-12deg)}to{transform:rotate(18deg)}}
+.bubble{display:inline-block;background:#fff;color:var(--red);border-radius:24px;padding:12px 26px;font-size:clamp(38px,8vw,64px);box-shadow:0 8px 0 rgba(0,0,0,.2);position:relative;margin-bottom:12px;animation:pop .5s .7s both}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-18px;margin-left:-14px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.cmsg{color:#fff;font-size:18px;margin:10px 0 16px}
+.conf{position:absolute;top:-20px;width:10px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:var(--paper-ink);color:#fff;padding:12px 20px;border-radius:12px;box-shadow:0 8px 20px rgba(0,0,0,.4);max-width:90vw}
+.note{font-size:14px;color:var(--dim);margin:6px 0 0}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.tree{max-height:240px}.progress{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><script id="app">{
+const API='https://pkgafeuotkrmlwevbozt.supabase.co/functions/v1/julbord';
+let S={claims:{},custom:[]},loaded=false,offline=false,busy=0;
+const FAM=[{id:'sjovagen',name:'Cardells sjövägen',c:'#c8202f'},{id:'gornerup',name:'Görnerup Cardell',c:'#c99a1e'},{id:'original',name:'Cardells original',c:'#2f8a55'}];
+const fam=id=>FAM.find(f=>f.id===id);
+const CATS=[
+ {id:'kallt',name:'Sill & kallskuret',ic:'fish',d:['Inlagd sill','Senapssill','Löksill','Gravlax med hovmästarsås','Kallrökt lax','Ägghalvor med räkor','Rödbetssallad','Sylta','Leverpastej']},
+ {id:'varmt',name:'Varmrätter',ic:'pot',d:['Julskinka','Köttbullar','Prinskorv','Fläskkorv','Janssons frestelse','Revbensspjäll','Rödkål','Grönkål','Dopp i grytan']},
+ {id:'brod',name:'Bröd & ost',ic:'bread',d:['Vörtbröd','Knäckebröd','Västerbottenpaj','Ostbricka','Julsenap']},
+ {id:'sott',name:'Söta saker',ic:'cookie',d:['Ris à la Malta','Pepparkakor','Lussekatter','Knäck','Ischoklad','Saffranspannkaka','Kola']},
+ {id:'dryck',name:'Att dricka',ic:'cup',d:['Glögg','Julmust','Snaps','Julöl']}
+];
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ICON={
+ fish:'<svg viewBox="0 0 40 40"><path d="M4 20c6-9 18-11 26-3l6-5v16l-6-5c-8 8-20 6-26-3z" fill="#7fa7c9" stroke="#2a1a12" stroke-width="1.5"/><circle cx="12" cy="18" r="2" fill="#2a1a12"/></svg>',
+ pot:'<svg viewBox="0 0 40 40"><path d="M14 6c-2 3 2 4 0 7M20 4c-2 3 2 4 0 7M26 6c-2 3 2 4 0 7" stroke="#b9a" stroke-width="2" fill="none"/><rect x="6" y="16" width="28" height="18" rx="5" fill="#c8202f" stroke="#2a1a12" stroke-width="1.5"/><rect x="2" y="18" width="36" height="4" rx="2" fill="#2a1a12"/></svg>',
+ bread:'<svg viewBox="0 0 40 40"><path d="M5 22c0-9 30-9 30 0v10H5z" fill="#8a4b22" stroke="#2a1a12" stroke-width="1.5"/><path d="M12 19l4 6M19 17l4 6M26 19l4 6" stroke="#d8a56a" stroke-width="2"/></svg>',
+ cookie:'<svg viewBox="0 0 40 40"><path d="M20 4l4 9 10 1-7 7 3 11-10-6-10 6 3-11-7-7 10-1z" fill="#b8692b" stroke="#2a1a12" stroke-width="1.5"/><path d="M14 15h12M13 24c3 2 11 2 14 0" stroke="#fff" stroke-width="1.6" fill="none"/></svg>',
+ cup:'<svg viewBox="0 0 40 40"><path d="M8 12h20v14a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="#c8202f" stroke="#2a1a12" stroke-width="1.5"/><path d="M28 15h3a4 4 0 0 1 0 8h-3" stroke="#2a1a12" stroke-width="2" fill="none"/><path d="M12 6c-1 2 1 3 0 5M18 4c-1 2 1 3 0 5" stroke="#b9a" stroke-width="2" fill="none"/></svg>'
+};
+const allDishes=()=>{const out=[];CATS.forEach(c=>c.d.forEach(n=>out.push({id:slug(n),name:n,cat:c.id})));S.custom.forEach(x=>out.push(x));return out};
+const count=f=>Object.values(S.claims).filter(v=>v===f).length;
+let me=null;try{me=localStorage.getItem('julbord-fam')}catch(e){}
+const h=location.hash.slice(1);if(fam(h))me=h;if(!fam(me))me=null;
+let celebrating=false;
+const ERR={taken:'Den hann någon annan ta precis innan dig.',full:'Listan är full.',input:'Skriv ett namn på rätten.'};
+function apply(d){if(d&&d.claims){S={claims:d.claims,custom:d.custom||[]};loaded=true;offline=false}}
+async function load(){if(busy)return;try{const r=await fetch(API,{cache:'no-store'});const d=await r.json();if(busy)return;const before=JSON.stringify(S);apply(d);if(JSON.stringify(S)!==before||!loaded)render();}catch(e){if(!offline){offline=true;render()}}}
+async function api(body){busy++;try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const d=await r.json();apply(d);if(d.error)toast(ERR[d.error]||'Något gick fel, försök igen.');return d}catch(e){toast('Ingen kontakt med julbordet – kolla nätet och försök igen.');load();return null}finally{busy--;render()}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3500)}
+
+function starSvg(on){return '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21.1l1.5-7L2 9.3l7-.8z" fill="'+(on?'#f0c75e':'rgba(255,255,255,.15)')+'" stroke="'+(on?'#fff6d0':'rgba(255,255,255,.4)')+'" stroke-width="1"/></svg>'}
+function garland(){let s='<svg class="garland" viewBox="0 0 1200 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q75 40 150 8 T300 8 T450 8 T600 8 T750 8 T900 8 T1050 8 T1200 8" stroke="#1f4d2f" stroke-width="3" fill="none"/>';const cols=['#ff3b3b','#ffd24a','#4ad6ff','#5cff7a','#ff7ad9'];for(let i=0;i<24;i++){const x=25+i*50,y=8+Math.abs(Math.sin((x/150)*Math.PI))*16+8;s+='<rect x="'+(x-3)+'" y="'+(y-6)+'" width="6" height="6" fill="#444"/><ellipse class="bulb" style="animation-delay:'+(i%5)*.3+'s" cx="'+x+'" cy="'+(y+6)+'" rx="7" ry="10" fill="'+cols[i%5]+'"/>'}return s+'</svg>'}
+function tree(){let o='';const pts=[[150,120],[112,160],[190,170],[95,225],[150,215],[205,230],[80,285],[130,275],[180,290],[220,282]];const cols=['#ff3b3b','#f0c75e','#4ad6ff','#ff7ad9'];pts.forEach((p,i)=>o+='<circle class="orn" style="animation-delay:'+i*.17+'s" cx="'+p[0]+'" cy="'+p[1]+'" r="9" fill="'+cols[i%4]+'" stroke="#fff" stroke-width="1.5"/>');
+ return '<svg class="tree" viewBox="0 0 300 360" role="img" aria-label="Tänd julgran"><ellipse cx="150" cy="340" rx="120" ry="14" fill="rgba(0,0,0,.35)"/><rect x="132" y="300" width="36" height="40" fill="#6b3b1c"/><path d="M150 50 L210 140 L185 140 L240 220 L205 220 L265 305 L35 305 L95 220 L60 220 L115 140 L90 140 Z" fill="#1f7a45" stroke="#0e3d22" stroke-width="3"/><path d="M150 50 L210 140 L185 140 L240 220 L205 220 L265 305 L150 305 Z" fill="#17643a"/><path d="M100 140 Q150 165 200 140 M80 222 Q150 250 225 222" stroke="#f0c75e" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/>'+o+'<g class="star"><path d="M150 14l7 16 17 2-13 11 4 17-15-9-15 9 4-17-13-11 17-2z" fill="#f0c75e" stroke="#fff6d0" stroke-width="2"/></g><rect x="40" y="308" width="44" height="32" rx="3" fill="#c8202f"/><rect x="58" y="308" width="8" height="32" fill="#f0c75e"/><rect x="210" y="314" width="40" height="26" rx="3" fill="#2f6fd8"/><rect x="226" y="314" width="8" height="26" fill="#fff"/></svg>'}
+function santa(){return '<svg class="santa" viewBox="0 0 300 320" aria-label="Tomten vinkar"><ellipse cx="150" cy="300" rx="110" ry="14" fill="rgba(0,0,0,.3)"/><path d="M60 300 Q60 190 150 180 Q240 190 240 300 Z" fill="#c8202f"/><rect x="62" y="250" width="176" height="20" fill="#2a1a12"/><rect x="136" y="246" width="28" height="28" rx="3" fill="none" stroke="#f0c75e" stroke-width="5"/><path d="M146 186v60" stroke="#fff" stroke-width="10"/><g class="arm"><path d="M225 200 Q262 170 262 120" stroke="#c8202f" stroke-width="28" stroke-linecap="round" fill="none"/><circle cx="262" cy="108" r="16" fill="#fff"/></g><path d="M75 205 Q48 240 70 275" stroke="#c8202f" stroke-width="26" stroke-linecap="round" fill="none"/><circle cx="72" cy="280" r="14" fill="#fff"/><circle cx="150" cy="118" r="52" fill="#f6c9a8"/><path d="M96 120 Q92 215 150 225 Q208 215 204 120 Q190 150 150 150 Q110 150 96 120Z" fill="#fff"/><path d="M118 150 Q150 135 182 150 Q166 160 150 152 Q134 160 118 150Z" fill="#fff" stroke="#e6e6e6"/><ellipse cx="150" cy="163" rx="10" ry="7" fill="#8f1320"/><circle cx="150" cy="136" r="9" fill="#ee9a8a"/><circle cx="128" cy="112" r="5" fill="#2a1a12"/><circle cx="172" cy="112" r="5" fill="#2a1a12"/><circle cx="116" cy="132" r="8" fill="#f4a0a0" opacity=".7"/><circle cx="184" cy="132" r="8" fill="#f4a0a0" opacity=".7"/><path d="M116 100q12-8 22 0M162 100q12-8 22 0" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M96 86 Q120 20 200 30 Q240 40 250 90 L220 80 Q200 60 196 84Z" fill="#c8202f"/><rect x="92" y="76" width="116" height="22" rx="11" fill="#fff"/><circle cx="252" cy="94" r="15" fill="#fff"/></svg>'}
+
+function form(f){
+  if(!f)return '';
+  return '<form class="add" id="addf"><h2 class="xmas">Föreslå en egen rätt</h2><p class="note" style="width:100%;margin:0">Saknas något på julbordet? Lägg till det här så syns det för alla. Vem som helst kan sedan ta rätten.</p><input id="newd" maxlength="40" placeholder="T.ex. mormors skinksallad" aria-label="Rättens namn" required><select id="newc" aria-label="Kategori">'+CATS.map(c=>'<option value="'+c.id+'">'+esc(c.name)+'</option>').join('')+'</select><label class="take"><input type="checkbox" id="newt"> Vi tar med den själva</label><button class="btn">Lägg till förslag</button></form>';
+}
+function render(){
+  const ae=document.activeElement,keep={d:document.getElementById('newd')?.value||'',c:document.getElementById('newc')?.value,t:document.getElementById('newt')?.checked,focus:ae&&ae.id,ss:ae&&ae.selectionStart};
+  const app=document.getElementById('root')||Object.assign(document.body.appendChild(document.createElement('div')),{id:'root'});
+  const f=fam(me);const n=f?count(me):0;
+  const dishes=allDishes();
+  let html=garland()+'<div class="wrap"><header class="hero"><div><h1>Cardells julbord 2026</h1><p>Välj vad din familj lagar eller tar med till julbordet. Varje rätt kan bara tas av en familj – välj minst tre, så kommer det en överraskning från norr.</p>';
+  if(f)html+='<div class="who"><span class="chip"><span class="dot" style="background:'+f.c+'"></span>Inloggad som '+esc(f.name)+'</span><button class="link" id="logout">Byt familj</button></div>';
+  if(!loaded)html+='<p class="note">'+(offline?'Får ingen kontakt med julbordet just nu – försöker igen…':'Hämtar julbordet…')+'</p>';
+  html+='</div>'+tree()+'</header>';
+  if(f)html+='<section class="progress" aria-live="polite"><div><h2>'+(n>=3?'Hurra! Ni har valt '+n+' rätter':'Ni har valt '+n+' av 3')+'</h2><div class="note" style="color:#ffe">'+(n>=3?'Tomten är nöjd. Ni får gärna välja fler.':'Klicka på en rätt nedan för att ta den. Klicka igen för att ångra.')+'</div></div><div class="stars">'+[0,1,2].map(i=>starSvg(i<n)).join('')+'</div></section>';
+  html+=form(f)+'<div class="cats">'+CATS.map(c=>'<section class="cat"><h3>'+ICON[c.ic]+esc(c.name)+'</h3>'+dishes.filter(d=>d.cat===c.id).map(d=>{const o=S.claims[d.id],of=fam(o),mine=o&&o===me,sug=d.by?fam(d.by):null,canRm=d.by&&d.by===me&&(!o||mine);return '<div class="row"><button class="dish'+(mine?' mine':o?' taken':'')+'" data-id="'+esc(d.id)+'"'+(o&&!mine?' aria-disabled="true"':'')+' aria-pressed="'+(mine?'true':'false')+'"><span class="check">'+(mine?'<svg width="14" height="14" viewBox="0 0 14 14"><path d="M2 7l3 3 7-7" stroke="#fff" stroke-width="2.5" fill="none"/></svg>':'')+'</span><span class="n">'+esc(d.name)+(sug?'<small>Förslag från '+esc(sug.name)+'</small>':'')+'</span>'+(of?'<span class="t" style="background:'+of.c+'">'+esc(of.name)+'</span>':'<span class="free">Ledig</span>')+'</button>'+(canRm?'<button class="rm" data-rm="'+esc(d.id)+'" aria-label="Ta bort förslaget '+esc(d.name)+'">×</button>':'')+'</div>'}).join('')+'</section>').join('')+'</div>';
+  html+='<h2 class="sec">Hela julbordet</h2><div class="board">'+FAM.map(x=>{const mine=dishes.filter(d=>S.claims[d.id]===x.id);return '<div class="fam"><h3><span class="dot" style="background:'+x.c+';width:16px;height:16px"></span>'+esc(x.name)+'</h3>'+(mine.length?'<ul>'+mine.map(d=>'<li>'+esc(d.name)+'</li>').join('')+'</ul>':'<p class="none">Inget valt än</p>')+'</div>'}).join('')+'</div></div><footer>God jul och gott nytt år önskar Cardells</footer>';
+  if(!f)html+='<div class="login" role="dialog" aria-modal="true" aria-labelledby="lt"><div class="lcard"><h2 id="lt">God jul!</h2><p>Vem är ni? Välj er familj för att logga in – inget lösenord behövs.</p>'+FAM.map(x=>'<button class="fbtn" data-fam="'+x.id+'"><span class="dot" style="background:'+x.c+'"></span>'+esc(x.name)+'</button>').join('')+'</div></div>';
+  app.innerHTML=html;
+  const nd=document.getElementById('newd');if(nd){nd.value=keep.d;if(keep.c)document.getElementById('newc').value=keep.c;document.getElementById('newt').checked=!!keep.t}
+  if(keep.focus){const el=document.getElementById(keep.focus);if(el){el.focus({preventScroll:true});if(el===nd&&keep.ss!=null)try{nd.setSelectionRange(keep.ss,keep.ss)}catch(e){}}}
+}
+
+function login(id){me=id;try{localStorage.setItem('julbord-fam',id)}catch(e){}history.replaceState(null,'','#'+id);render()}
+async function claim(id){
+  const o=S.claims[id];
+  if(o&&o!==me){toast('Den är redan tagen av '+fam(o).name+'.');return}
+  if(o===me){delete S.claims[id];render();api({action:'unclaim',fam:me,dish:id});return}
+  const had=count(me);S.claims[id]=me;render();
+  const d=await api({action:'claim',fam:me,dish:id});
+  if(d&&!d.error&&had<3&&count(me)>=3)celebrate();
+}
+function celebrate(){
+  if(celebrating)return;celebrating=true;
+  const d=document.createElement('div');d.className='celebrate';d.setAttribute('role','dialog');d.setAttribute('aria-label','Merry Christmas');
+  let conf='';const cc=['#c8202f','#f0c75e','#fff','#2f8a55','#4ad6ff'];for(let i=0;i<70;i++)conf+='<i class="conf" style="left:'+(Math.random()*100)+'%;background:'+cc[i%5]+';animation-duration:'+(2.5+Math.random()*3)+'s;animation-delay:'+(Math.random()*2)+'s"></i>';
+  d.innerHTML=conf+'<div class="santa-box"><div class="bubble xmas">Merry Christmas!</div>'+santa()+'<p class="cmsg">Ho ho ho! Tre rätter till julbordet – tomten tackar '+esc(fam(me).name)+'!</p><button class="btn" id="cls">Tack tomten!</button></div>';
+  document.body.appendChild(d);
+  const dur=jingle();
+  setTimeout(say,600);
+  let done=false;const close=()=>{if(done)return;done=true;try{speechSynthesis.cancel()}catch(e){}d.remove();celebrating=false};
+  d.querySelector('#cls').addEventListener('click',close);d.querySelector('#cls').focus();
+  setTimeout(close,Math.max(dur*1000+3000,12000));
+}
+function say(){
+  const t='Ho ho ho! Merry Christmas!';
+  const fb=()=>{try{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.pitch=.6;u.rate=.85;speechSynthesis.speak(u)}catch(e){}};
+  fb();
+}
+function jingle(){
+  let A;try{A=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return 0}
+  const N={C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
+  const seq=[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2],['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',1],['E5',.5],['E5',.5],['G5',1],['G5',1],['F5',1],['D5',1],['C5',4]];
+  const b=.2,master=A.createGain();master.gain.value=.35;master.connect(A.destination);
+  let t=A.currentTime+.1;
+  const bell=(f,at,len)=>{[[1,.6],[2,.2],[2.76,.15],[5.4,.05]].forEach(([m,v])=>{const o=A.createOscillator(),g=A.createGain();o.type='sine';o.frequency.value=f*m;g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(v,at+.01);g.gain.exponentialRampToValueAtTime(.001,at+Math.max(len,.25)+.4);o.connect(g);g.connect(master);o.start(at);o.stop(at+len+.8)})};
+  const nbuf=A.createBuffer(1,A.sampleRate*.15,A.sampleRate),nd=nbuf.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,3);
+  const sleigh=at=>{const s=A.createBufferSource(),hp=A.createBiquadFilter(),g=A.createGain();s.buffer=nbuf;hp.type='highpass';hp.frequency.value=6000;g.gain.value=.5;s.connect(hp);hp.connect(g);g.connect(master);s.start(at)};
+  const bass=(f,at,len)=>{const o=A.createOscillator(),g=A.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.25,at);g.gain.exponentialRampToValueAtTime(.001,at+len);o.connect(g);g.connect(master);o.start(at);o.stop(at+len)};
+  const start=t;
+  seq.forEach(([n,d],i)=>{bell(N[n],t,d*b);t+=d*b});
+  for(let x=start,i=0;x<t;x+=b,i++){sleigh(x);if(i%2===0)bass(i%4===0?130.81:196,x,b*1.8)}
+  return t-start;
+}
+
+/* snow */
+const cv=document.createElement('canvas');cv.id='snow';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
+const cx=cv.getContext('2d');let W=0,H=0,flakes=[];
+const size=()=>{const r=devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0)};size();addEventListener('resize',size);
+for(let i=0;i<140;i++)flakes.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:.4+Math.random()*1.2,w:Math.random()*6});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const tick=()=>{cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.85)';for(const f of flakes){f.y+=f.s;f.w+=.01;f.x+=Math.sin(f.w)*.5;if(f.y>H+5){f.y=-5;f.x=Math.random()*W}cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}if(!still)requestAnimationFrame(tick)};tick();
+
+document.addEventListener('click',e=>{
+  const fb=e.target.closest('[data-fam]');if(fb){login(fb.dataset.fam);return}
+  const rb=e.target.closest('[data-rm]');if(rb&&me){api({action:'remove',fam:me,dish:rb.dataset.rm});return}
+  const db=e.target.closest('.dish');if(db&&me){claim(db.dataset.id);return}
+  if(e.target.closest('#logout')){me=null;try{localStorage.removeItem('julbord-fam')}catch(e){}history.replaceState(null,'',location.pathname+location.search);render()}
+});
+document.addEventListener('submit',e=>{
+  if(e.target.id!=='addf')return;e.preventDefault();
+  const name=document.getElementById('newd').value.trim().slice(0,40),cat=document.getElementById('newc').value;
+  if(!name)return;
+  if(allDishes().some(d=>d.name.toLowerCase()===name.toLowerCase())){toast('Den rätten finns redan på listan.');return}
+  const take=document.getElementById('newt').checked,had=count(me);
+  document.getElementById('newd').value='';
+  api({action:'suggest',fam:me,name,cat,take}).then(d=>{if(d&&!d.error){toast('Tack! '+name+' finns nu på julbordet.');if(take&&had<3&&count(me)>=3)celebrate()}});
+});
+render();
+load();setInterval(()=>{if(!document.hidden)load()},6000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+}</script></body></html>
